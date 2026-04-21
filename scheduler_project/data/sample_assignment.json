@@ -1,0 +1,115 @@
+{
+  "servers": [
+    { "id": "S1" },
+    { "id": "S2" },
+    { "id": "S3" },
+    { "id": "S4" },
+    { "id": "S5" }
+  ],
+  "tools": [
+    {
+      "name": "Pathchar",
+      "cpu_intensive": false,
+      "channel_intensive": true,
+      "strict_mutual_exclusion": false,
+      "cpu_cost": 0.2,
+      "channel_cost": 1.0
+    },
+    {
+      "name": "Iperf",
+      "cpu_intensive": true,
+      "channel_intensive": true,
+      "strict_mutual_exclusion": true,
+      "cpu_cost": 1.0,
+      "channel_cost": 1.0
+    },
+    {
+      "name": "H323Beacon",
+      "cpu_intensive": true,
+      "channel_intensive": false,
+      "strict_mutual_exclusion": false,
+      "cpu_cost": 0.8,
+      "channel_cost": 0.3
+    }
+  ],
+  "tasks": [
+    { "id": "τ1", "source": "S1", "destination": "S2", "tool": "Pathchar", "execution_time": 20 },
+    { "id": "τ2", "source": "S2", "destination": "S3", "tool": "Iperf", "execution_time": 10 },
+    { "id": "τ3", "source": "S3", "destination": "S5", "tool": "H323Beacon", "execution_time": 20 },
+    { "id": "τ4", "source": "S5", "destination": "S1", "tool": "Iperf", "execution_time": 10 }
+  ],
+  "task_generation": {
+    "enabled": false,
+    "count": 40,
+    "seed": 7,
+    "execution_time_choices": [20, 10, 5],
+    "cpu_cost_factor_range": [0.75, 1.25],
+    "channel_cost_factor_range": [0.75, 1.25],
+    "id_prefix": "τ"
+  },
+  "tool_conflicts": {
+    "default_scenario": "strict",
+    "manual": {
+      "Iperf": ["H323Beacon", "Pathchar"],
+      "H323Beacon": ["Iperf"],
+      "Pathchar": ["Iperf"]
+    },
+    "derive_from_properties": true,
+    "merge_strategy": "union",
+    "strictness": "full",
+    "scenarios": [
+      {
+        "name": "strict",
+        "description": "Manual graph plus derived resource conflicts",
+        "manual": {
+          "Iperf": ["H323Beacon", "Pathchar"],
+          "H323Beacon": ["Iperf"],
+          "Pathchar": ["Iperf"]
+        },
+        "derive_from_properties": true,
+        "merge_strategy": "union",
+        "strictness": "full"
+      },
+      {
+        "name": "relaxed",
+        "description": "Only explicit cross-tool conflicts, no derived contention rules",
+        "manual": {
+          "Iperf": ["Pathchar"],
+          "Pathchar": ["Iperf"]
+        },
+        "derive_from_properties": false,
+        "merge_strategy": "manual_only",
+        "strictness": "full"
+      },
+      {
+        "name": "minimal",
+        "description": "Self-conflicts only for mutually exclusive tools",
+        "manual": {
+          "Iperf": ["Iperf"]
+        },
+        "derive_from_properties": false,
+        "merge_strategy": "manual_only",
+        "strictness": "self_only"
+      }
+    ]
+  },
+  "link_conflicts": {
+    "mode": "topology_aware",
+    "explicit_pairs": [],
+    "merge_explicit": true
+  },
+  "mla": {
+    "mode": "count",
+    "max_concurrent_jobs": 2,
+    "max_cpu_load": 2.0,
+    "max_channel_load": 2.0
+  },
+  "default_topology": "tree",
+  "experiments": {
+    "bin_sizes": [10, 20, 30, 40, 50, 60],
+    "mla_values": [1, 2, 3],
+    "topologies": ["full_mesh", "tree", "hybrid"],
+    "link_conflict_modes": ["endpoint_sharing", "topology_aware"],
+    "conflict_scenarios": ["strict", "relaxed", "minimal"]
+  }
+}

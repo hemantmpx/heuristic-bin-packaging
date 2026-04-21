@@ -1,0 +1,21 @@
+{
+  "topologies": [
+    {
+      "name": "full_mesh",
+      "kind": "full_mesh",
+      "nodes": ["S1", "S2", "S3", "S4", "S5"]
+    },
+    {
+      "name": "tree",
+      "kind": "tree",
+      "nodes": ["S1", "S2", "S3", "S4", "S5"],
+      "edges": [["S1", "S2"], ["S2", "S3"], ["S3", "S4"], ["S3", "S5"]]
+    },
+    {
+      "name": "hybrid",
+      "kind": "hybrid",
+      "nodes": ["S1", "S2", "S3", "S4", "S5"],
+      "edges": [["S1", "S2"], ["S2", "S3"], ["S3", "S4"], ["S3", "S5"], ["S1", "S5"]]
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+Scenario Summary
+----------------
+Topology: tree
+Bin size: 20
+MLA: 2
+Link conflict mode: topology_aware
+Conflict scenario: strict
+Task source: generated
+Task count: 40
+Tasks:
+  τ1 = (S1, S4, Iperf, 20, cpu=0.80, channel=1.04) | path=S1 -> S2 -> S3 -> S4
+  τ2 = (S5, S1, Pathchar, 5, cpu=0.15, channel=0.97) | path=S5 -> S3 -> S2 -> S1
+  τ3 = (S1, S4, H323Beacon, 5, cpu=0.64, channel=0.29) | path=S1 -> S2 -> S3 -> S4
+  τ4 = (S2, S5, Pathchar, 20, cpu=0.21, channel=1.22) | path=S2 -> S3 -> S5
+  τ5 = (S5, S3, Iperf, 20, cpu=0.95, channel=1.24) | path=S5 -> S3
+  τ6 = (S1, S3, H323Beacon, 20, cpu=0.94, channel=0.27) | path=S1 -> S2 -> S3
+  τ7 = (S5, S3, Iperf, 10, cpu=1.03, channel=1.09) | path=S5 -> S3
+  τ8 = (S1, S5, H323Beacon, 20, cpu=0.83, channel=0.25) | path=S1 -> S2 -> S3 -> S5
+  τ9 = (S1, S5, Pathchar, 20, cpu=0.22, channel=1.03) | path=S1 -> S2 -> S3 -> S5
+  τ10 = (S4, S5, H323Beacon, 20, cpu=0.81, channel=0.34) | path=S4 -> S3 -> S5
+  τ11 = (S4, S3, Iperf, 20, cpu=1.21, channel=0.93) | path=S4 -> S3
+  τ12 = (S2, S5, Pathchar, 5, cpu=0.22, channel=0.87) | path=S2 -> S3 -> S5
+  τ13 = (S5, S1, H323Beacon, 10, cpu=0.95, channel=0.33) | path=S5 -> S3 -> S2 -> S1
+  τ14 = (S3, S2, Iperf, 20, cpu=1.24, channel=0.81) | path=S3 -> S2
+  τ15 = (S4, S2, Pathchar, 5, cpu=0.23, channel=0.83) | path=S4 -> S3 -> S2
+  τ16 = (S1, S3, H323Beacon, 20, cpu=0.63, channel=0.31) | path=S1 -> S2 -> S3
+  τ17 = (S3, S4, Pathchar, 10, cpu=0.22, channel=1.05) | path=S3 -> S4
+  τ18 = (S5, S3, Iperf, 10, cpu=0.78, channel=0.80) | path=S5 -> S3
+  τ19 = (S1, S4, H323Beacon, 5, cpu=0.89, channel=0.27) | path=S1 -> S2 -> S3 -> S4
+  τ20 = (S5, S3, Iperf, 20, cpu=1.16, channel=0.89) | path=S5 -> S3
+  τ21 = (S4, S1, Pathchar, 20, cpu=0.18, channel=1.22) | path=S4 -> S3 -> S2 -> S1
+  τ22 = (S5, S4, Pathchar, 5, cpu=0.20, channel=0.86) | path=S5 -> S3 -> S4
+  τ23 = (S3, S2, H323Beacon, 5, cpu=0.90, channel=0.28) | path=S3 -> S2
+  τ24 = (S4, S5, Iperf, 5, cpu=0.83, channel=0.95) | path=S4 -> S3 -> S5
+  τ25 = (S4, S2, Iperf, 20, cpu=0.89, channel=0.96) | path=S4 -> S3 -> S2
+  τ26 = (S3, S5, Pathchar, 20, cpu=0.24, channel=1.23) | path=S3 -> S5
+  τ27 = (S2, S1, H323Beacon, 5, cpu=0.67, channel=0.26) | path=S2 -> S1
+  τ28 = (S4, S5, Pathchar, 20, cpu=0.17, channel=0.89) | path=S4 -> S3 -> S5
+  τ29 = (S2, S1, H323Beacon, 10, cpu=0.81, channel=0.32) | path=S2 -> S1
+  τ30 = (S3, S4, Iperf, 5, cpu=1.10, channel=1.01) | path=S3 -> S4
+  τ31 = (S4, S3, H323Beacon, 20, cpu=0.92, channel=0.28) | path=S4 -> S3
+  τ32 = (S4, S1, Pathchar, 10, cpu=0.16, channel=1.07) | path=S4 -> S3 -> S2 -> S1
+  τ33 = (S1, S3, Iperf, 5, cpu=0.78, channel=0.85) | path=S1 -> S2 -> S3
+  τ34 = (S3, S4, Pathchar, 20, cpu=0.16, channel=0.75) | path=S3 -> S4
+  τ35 = (S2, S1, Iperf, 20, cpu=0.80, channel=0.93) | path=S2 -> S1
+  τ36 = (S1, S2, H323Beacon, 5, cpu=0.95, channel=0.32) | path=S1 -> S2
+  τ37 = (S3, S5, H323Beacon, 20, cpu=0.75, channel=0.24) | path=S3 -> S5
+  τ38 = (S4, S5, Iperf, 10, cpu=0.99, channel=0.91) | path=S4 -> S3 -> S5
+  τ39 = (S2, S1, Pathchar, 5, cpu=0.22, channel=1.12) | path=S2 -> S1
+  τ40 = (S5, S1, Pathchar, 5, cpu=0.17, channel=1.23) | path=S5 -> S3 -> S2 -> S1
+Tool conflict graph:
+  H323Beacon: ['Iperf']
+  Iperf: ['H323Beacon', 'Iperf', 'Pathchar']
+  Pathchar: ['Iperf']
+Link conflict graph:
+  τ1: ['τ10', 'τ11', 'τ12', 'τ13', 'τ14', 'τ15', 'τ16', 'τ17', 'τ19', 'τ2', 'τ21', 'τ22', 'τ23', 'τ24', 'τ25', 'τ27', 'τ28', 'τ29', 'τ3', 'τ30', 'τ31', 'τ32', 'τ33', 'τ34', 'τ35', 'τ36', 'τ38', 'τ39', 'τ4', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ10: ['τ1', 'τ11', 'τ12', 'τ13', 'τ15', 'τ17', 'τ18', 'τ19', 'τ2', 'τ20', 'τ21', 'τ22', 'τ24', 'τ25', 'τ26', 'τ28', 'τ3', 'τ30', 'τ31', 'τ32', 'τ34', 'τ37', 'τ38', 'τ4', 'τ40', 'τ5', 'τ7', 'τ8', 'τ9']
+  τ11: ['τ1', 'τ10', 'τ15', 'τ17', 'τ19', 'τ21', 'τ22', 'τ24', 'τ25', 'τ28', 'τ3', 'τ30', 'τ31', 'τ32', 'τ34', 'τ38']
+  τ12: ['τ1', 'τ10', 'τ13', 'τ14', 'τ15', 'τ16', 'τ18', 'τ19', 'τ2', 'τ20', 'τ21', 'τ22', 'τ23', 'τ24', 'τ25', 'τ26', 'τ28', 'τ3', 'τ32', 'τ33', 'τ37', 'τ38', 'τ4', 'τ40', 'τ5', 'τ6', 'τ7', 'τ8', 'τ9']
+  τ13: ['τ1', 'τ10', 'τ12', 'τ14', 'τ15', 'τ16', 'τ18', 'τ19', 'τ2', 'τ20', 'τ21', 'τ22', 'τ23', 'τ24', 'τ25', 'τ26', 'τ27', 'τ28', 'τ29', 'τ3', 'τ32', 'τ33', 'τ35', 'τ36', 'τ37', 'τ38', 'τ39', 'τ4', 'τ40', 'τ5', 'τ6', 'τ7', 'τ8', 'τ9']
+  τ14: ['τ1', 'τ12', 'τ13', 'τ15', 'τ16', 'τ19', 'τ2', 'τ21', 'τ23', 'τ25', 'τ3', 'τ32', 'τ33', 'τ4', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ15: ['τ1', 'τ10', 'τ11', 'τ12', 'τ13', 'τ14', 'τ16', 'τ17', 'τ19', 'τ2', 'τ21', 'τ22', 'τ23', 'τ24', 'τ25', 'τ28', 'τ3', 'τ30', 'τ31', 'τ32', 'τ33', 'τ34', 'τ38', 'τ4', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ16: ['τ1', 'τ12', 'τ13', 'τ14', 'τ15', 'τ19', 'τ2', 'τ21', 'τ23', 'τ25', 'τ27', 'τ29', 'τ3', 'τ32', 'τ33', 'τ35', 'τ36', 'τ39', 'τ4', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ17: ['τ1', 'τ10', 'τ11', 'τ15', 'τ19', 'τ21', 'τ22', 'τ24', 'τ25', 'τ28', 'τ3', 'τ30', 'τ31', 'τ32', 'τ34', 'τ38']
+  τ18: ['τ10', 'τ12', 'τ13', 'τ2', 'τ20', 'τ22', 'τ24', 'τ26', 'τ28', 'τ37', 'τ38', 'τ4', 'τ40', 'τ5', 'τ7', 'τ8', 'τ9']
+  τ19: ['τ1', 'τ10', 'τ11', 'τ12', 'τ13', 'τ14', 'τ15', 'τ16', 'τ17', 'τ2', 'τ21', 'τ22', 'τ23', 'τ24', 'τ25', 'τ27', 'τ28', 'τ29', 'τ3', 'τ30', 'τ31', 'τ32', 'τ33', 'τ34', 'τ35', 'τ36', 'τ38', 'τ39', 'τ4', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ2: ['τ1', 'τ10', 'τ12', 'τ13', 'τ14', 'τ15', 'τ16', 'τ18', 'τ19', 'τ20', 'τ21', 'τ22', 'τ23', 'τ24', 'τ25', 'τ26', 'τ27', 'τ28', 'τ29', 'τ3', 'τ32', 'τ33', 'τ35', 'τ36', 'τ37', 'τ38', 'τ39', 'τ4', 'τ40', 'τ5', 'τ6', 'τ7', 'τ8', 'τ9']
+  τ20: ['τ10', 'τ12', 'τ13', 'τ18', 'τ2', 'τ22', 'τ24', 'τ26', 'τ28', 'τ37', 'τ38', 'τ4', 'τ40', 'τ5', 'τ7', 'τ8', 'τ9']
+  τ21: ['τ1', 'τ10', 'τ11', 'τ12', 'τ13', 'τ14', 'τ15', 'τ16', 'τ17', 'τ19', 'τ2', 'τ22', 'τ23', 'τ24', 'τ25', 'τ27', 'τ28', 'τ29', 'τ3', 'τ30', 'τ31', 'τ32', 'τ33', 'τ34', 'τ35', 'τ36', 'τ38', 'τ39', 'τ4', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ22: ['τ1', 'τ10', 'τ11', 'τ12', 'τ13', 'τ15', 'τ17', 'τ18', 'τ19', 'τ2', 'τ20', 'τ21', 'τ24', 'τ25', 'τ26', 'τ28', 'τ3', 'τ30', 'τ31', 'τ32', 'τ34', 'τ37', 'τ38', 'τ4', 'τ40', 'τ5', 'τ7', 'τ8', 'τ9']
+  τ23: ['τ1', 'τ12', 'τ13', 'τ14', 'τ15', 'τ16', 'τ19', 'τ2', 'τ21', 'τ25', 'τ3', 'τ32', 'τ33', 'τ4', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ24: ['τ1', 'τ10', 'τ11', 'τ12', 'τ13', 'τ15', 'τ17', 'τ18', 'τ19', 'τ2', 'τ20', 'τ21', 'τ22', 'τ25', 'τ26', 'τ28', 'τ3', 'τ30', 'τ31', 'τ32', 'τ34', 'τ37', 'τ38', 'τ4', 'τ40', 'τ5', 'τ7', 'τ8', 'τ9']
+  τ25: ['τ1', 'τ10', 'τ11', 'τ12', 'τ13', 'τ14', 'τ15', 'τ16', 'τ17', 'τ19', 'τ2', 'τ21', 'τ22', 'τ23', 'τ24', 'τ28', 'τ3', 'τ30', 'τ31', 'τ32', 'τ33', 'τ34', 'τ38', 'τ4', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ26: ['τ10', 'τ12', 'τ13', 'τ18', 'τ2', 'τ20', 'τ22', 'τ24', 'τ28', 'τ37', 'τ38', 'τ4', 'τ40', 'τ5', 'τ7', 'τ8', 'τ9']
+  τ27: ['τ1', 'τ13', 'τ16', 'τ19', 'τ2', 'τ21', 'τ29', 'τ3', 'τ32', 'τ33', 'τ35', 'τ36', 'τ39', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ28: ['τ1', 'τ10', 'τ11', 'τ12', 'τ13', 'τ15', 'τ17', 'τ18', 'τ19', 'τ2', 'τ20', 'τ21', 'τ22', 'τ24', 'τ25', 'τ26', 'τ3', 'τ30', 'τ31', 'τ32', 'τ34', 'τ37', 'τ38', 'τ4', 'τ40', 'τ5', 'τ7', 'τ8', 'τ9']
+  τ29: ['τ1', 'τ13', 'τ16', 'τ19', 'τ2', 'τ21', 'τ27', 'τ3', 'τ32', 'τ33', 'τ35', 'τ36', 'τ39', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ3: ['τ1', 'τ10', 'τ11', 'τ12', 'τ13', 'τ14', 'τ15', 'τ16', 'τ17', 'τ19', 'τ2', 'τ21', 'τ22', 'τ23', 'τ24', 'τ25', 'τ27', 'τ28', 'τ29', 'τ30', 'τ31', 'τ32', 'τ33', 'τ34', 'τ35', 'τ36', 'τ38', 'τ39', 'τ4', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ30: ['τ1', 'τ10', 'τ11', 'τ15', 'τ17', 'τ19', 'τ21', 'τ22', 'τ24', 'τ25', 'τ28', 'τ3', 'τ31', 'τ32', 'τ34', 'τ38']
+  τ31: ['τ1', 'τ10', 'τ11', 'τ15', 'τ17', 'τ19', 'τ21', 'τ22', 'τ24', 'τ25', 'τ28', 'τ3', 'τ30', 'τ32', 'τ34', 'τ38']
+  τ32: ['τ1', 'τ10', 'τ11', 'τ12', 'τ13', 'τ14', 'τ15', 'τ16', 'τ17', 'τ19', 'τ2', 'τ21', 'τ22', 'τ23', 'τ24', 'τ25', 'τ27', 'τ28', 'τ29', 'τ3', 'τ30', 'τ31', 'τ33', 'τ34', 'τ35', 'τ36', 'τ38', 'τ39', 'τ4', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ33: ['τ1', 'τ12', 'τ13', 'τ14', 'τ15', 'τ16', 'τ19', 'τ2', 'τ21', 'τ23', 'τ25', 'τ27', 'τ29', 'τ3', 'τ32', 'τ35', 'τ36', 'τ39', 'τ4', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ34: ['τ1', 'τ10', 'τ11', 'τ15', 'τ17', 'τ19', 'τ21', 'τ22', 'τ24', 'τ25', 'τ28', 'τ3', 'τ30', 'τ31', 'τ32', 'τ38']
+  τ35: ['τ1', 'τ13', 'τ16', 'τ19', 'τ2', 'τ21', 'τ27', 'τ29', 'τ3', 'τ32', 'τ33', 'τ36', 'τ39', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ36: ['τ1', 'τ13', 'τ16', 'τ19', 'τ2', 'τ21', 'τ27', 'τ29', 'τ3', 'τ32', 'τ33', 'τ35', 'τ39', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ37: ['τ10', 'τ12', 'τ13', 'τ18', 'τ2', 'τ20', 'τ22', 'τ24', 'τ26', 'τ28', 'τ38', 'τ4', 'τ40', 'τ5', 'τ7', 'τ8', 'τ9']
+  τ38: ['τ1', 'τ10', 'τ11', 'τ12', 'τ13', 'τ15', 'τ17', 'τ18', 'τ19', 'τ2', 'τ20', 'τ21', 'τ22', 'τ24', 'τ25', 'τ26', 'τ28', 'τ3', 'τ30', 'τ31', 'τ32', 'τ34', 'τ37', 'τ4', 'τ40', 'τ5', 'τ7', 'τ8', 'τ9']
+  τ39: ['τ1', 'τ13', 'τ16', 'τ19', 'τ2', 'τ21', 'τ27', 'τ29', 'τ3', 'τ32', 'τ33', 'τ35', 'τ36', 'τ40', 'τ6', 'τ8', 'τ9']
+  τ4: ['τ1', 'τ10', 'τ12', 'τ13', 'τ14', 'τ15', 'τ16', 'τ18', 'τ19', 'τ2', 'τ20', 'τ21', 'τ22', 'τ23', 'τ24', 'τ25', 'τ26', 'τ28', 'τ3', 'τ32', 'τ33', 'τ37', 'τ38', 'τ40', 'τ5', 'τ6', 'τ7', 'τ8', 'τ9']
+  τ40: ['τ1', 'τ10', 'τ12', 'τ13', 'τ14', 'τ15', 'τ16', 'τ18', 'τ19', 'τ2', 'τ20', 'τ21', 'τ22', 'τ23', 'τ24', 'τ25', 'τ26', 'τ27', 'τ28', 'τ29', 'τ3', 'τ32', 'τ33', 'τ35', 'τ36', 'τ37', 'τ38', 'τ39', 'τ4', 'τ5', 'τ6', 'τ7', 'τ8', 'τ9']
+  τ5: ['τ10', 'τ12', 'τ13', 'τ18', 'τ2', 'τ20', 'τ22', 'τ24', 'τ26', 'τ28', 'τ37', 'τ38', 'τ4', 'τ40', 'τ7', 'τ8', 'τ9']
+  τ6: ['τ1', 'τ12', 'τ13', 'τ14', 'τ15', 'τ16', 'τ19', 'τ2', 'τ21', 'τ23', 'τ25', 'τ27', 'τ29', 'τ3', 'τ32', 'τ33', 'τ35', 'τ36', 'τ39', 'τ4', 'τ40', 'τ8', 'τ9']
+  τ7: ['τ10', 'τ12', 'τ13', 'τ18', 'τ2', 'τ20', 'τ22', 'τ24', 'τ26', 'τ28', 'τ37', 'τ38', 'τ4', 'τ40', 'τ5', 'τ8', 'τ9']
+  τ8: ['τ1', 'τ10', 'τ12', 'τ13', 'τ14', 'τ15', 'τ16', 'τ18', 'τ19', 'τ2', 'τ20', 'τ21', 'τ22', 'τ23', 'τ24', 'τ25', 'τ26', 'τ27', 'τ28', 'τ29', 'τ3', 'τ32', 'τ33', 'τ35', 'τ36', 'τ37', 'τ38', 'τ39', 'τ4', 'τ40', 'τ5', 'τ6', 'τ7', 'τ9']
+  τ9: ['τ1', 'τ10', 'τ12', 'τ13', 'τ14', 'τ15', 'τ16', 'τ18', 'τ19', 'τ2', 'τ20', 'τ21', 'τ22', 'τ23', 'τ24', 'τ25', 'τ26', 'τ27', 'τ28', 'τ29', 'τ3', 'τ32', 'τ33', 'τ35', 'τ36', 'τ37', 'τ38', 'τ39', 'τ4', 'τ40', 'τ5', 'τ6', 'τ7', 'τ8']
+
+Round Robin Schedule
+--------------------
+Bin-1: start=0, end=20, duration=20, utilization=1.00, jobs=1
+  τ1: S1->S4, tool=Iperf, start=0, finish=20, path=S1 -> S2 -> S3 -> S4
+Bin-2: start=20, end=25, duration=5, utilization=0.25, jobs=1
+  τ2: S5->S1, tool=Pathchar, start=20, finish=25, path=S5 -> S3 -> S2 -> S1
+Bin-3: start=25, end=30, duration=5, utilization=0.25, jobs=1
+  τ3: S1->S4, tool=H323Beacon, start=25, finish=30, path=S1 -> S2 -> S3 -> S4
+Bin-4: start=30, end=50, duration=20, utilization=1.00, jobs=1
+  τ4: S2->S5, tool=Pathchar, start=30, finish=50, path=S2 -> S3 -> S5
+Bin-5: start=50, end=70, duration=20, utilization=1.00, jobs=1
+  τ5: S5->S3, tool=Iperf, start=50, finish=70, path=S5 -> S3
+Bin-6: start=70, end=90, duration=20, utilization=1.00, jobs=1
+  τ6: S1->S3, tool=H323Beacon, start=70, finish=90, path=S1 -> S2 -> S3
+Bin-7: start=90, end=100, duration=10, utilization=0.50, jobs=1
+  τ7: S5->S3, tool=Iperf, start=90, finish=100, path=S5 -> S3
+Bin-8: start=100, end=120, duration=20, utilization=1.00, jobs=1
+  τ8: S1->S5, tool=H323Beacon, start=100, finish=120, path=S1 -> S2 -> S3 -> S5
+Bin-9: start=120, end=140, duration=20, utilization=1.00, jobs=1
+  τ9: S1->S5, tool=Pathchar, start=120, finish=140, path=S1 -> S2 -> S3 -> S5
+Bin-10: start=140, end=160, duration=20, utilization=1.00, jobs=1
+  τ10: S4->S5, tool=H323Beacon, start=140, finish=160, path=S4 -> S3 -> S5
+Bin-11: start=160, end=180, duration=20, utilization=1.00, jobs=1
+  τ11: S4->S3, tool=Iperf, start=160, finish=180, path=S4 -> S3
+Bin-12: start=180, end=185, duration=5, utilization=0.25, jobs=1
+  τ12: S2->S5, tool=Pathchar, start=180, finish=185, path=S2 -> S3 -> S5
+Bin-13: start=185, end=195, duration=10, utilization=0.50, jobs=1
+  τ13: S5->S1, tool=H323Beacon, start=185, finish=195, path=S5 -> S3 -> S2 -> S1
+Bin-14: start=195, end=215, duration=20, utilization=1.00, jobs=1
+  τ14: S3->S2, tool=Iperf, start=195, finish=215, path=S3 -> S2
+Bin-15: start=215, end=220, duration=5, utilization=0.25, jobs=1
+  τ15: S4->S2, tool=Pathchar, start=215, finish=220, path=S4 -> S3 -> S2
+Bin-16: start=220, end=240, duration=20, utilization=1.00, jobs=1
+  τ16: S1->S3, tool=H323Beacon, start=220, finish=240, path=S1 -> S2 -> S3
+Bin-17: start=240, end=250, duration=10, utilization=0.50, jobs=1
+  τ17: S3->S4, tool=Pathchar, start=240, finish=250, path=S3 -> S4
+Bin-18: start=250, end=260, duration=10, utilization=0.50, jobs=1
+  τ18: S5->S3, tool=Iperf, start=250, finish=260, path=S5 -> S3
+Bin-19: start=260, end=265, duration=5, utilization=0.25, jobs=1
+  τ19: S1->S4, tool=H323Beacon, start=260, finish=265, path=S1 -> S2 -> S3 -> S4
+Bin-20: start=265, end=285, duration=20, utilization=1.00, jobs=1
+  τ20: S5->S3, tool=Iperf, start=265, finish=285, path=S5 -> S3
+Bin-21: start=285, end=305, duration=20, utilization=1.00, jobs=1
+  τ21: S4->S1, tool=Pathchar, start=285, finish=305, path=S4 -> S3 -> S2 -> S1
+Bin-22: start=305, end=310, duration=5, utilization=0.25, jobs=1
+  τ22: S5->S4, tool=Pathchar, start=305, finish=310, path=S5 -> S3 -> S4
+Bin-23: start=310, end=315, duration=5, utilization=0.25, jobs=1
+  τ23: S3->S2, tool=H323Beacon, start=310, finish=315, path=S3 -> S2
+Bin-24: start=315, end=320, duration=5, utilization=0.25, jobs=1
+  τ24: S4->S5, tool=Iperf, start=315, finish=320, path=S4 -> S3 -> S5
+Bin-25: start=320, end=340, duration=20, utilization=1.00, jobs=1
+  τ25: S4->S2, tool=Iperf, start=320, finish=340, path=S4 -> S3 -> S2
+Bin-26: start=340, end=360, duration=20, utilization=1.00, jobs=1
+  τ26: S3->S5, tool=Pathchar, start=340, finish=360, path=S3 -> S5
+Bin-27: start=360, end=365, duration=5, utilization=0.25, jobs=1
+  τ27: S2->S1, tool=H323Beacon, start=360, finish=365, path=S2 -> S1
+Bin-28: start=365, end=385, duration=20, utilization=1.00, jobs=1
+  τ28: S4->S5, tool=Pathchar, start=365, finish=385, path=S4 -> S3 -> S5
+Bin-29: start=385, end=395, duration=10, utilization=0.50, jobs=1
+  τ29: S2->S1, tool=H323Beacon, start=385, finish=395, path=S2 -> S1
+Bin-30: start=395, end=400, duration=5, utilization=0.25, jobs=1
+  τ30: S3->S4, tool=Iperf, start=395, finish=400, path=S3 -> S4
+Bin-31: start=400, end=420, duration=20, utilization=1.00, jobs=1
+  τ31: S4->S3, tool=H323Beacon, start=400, finish=420, path=S4 -> S3
+Bin-32: start=420, end=430, duration=10, utilization=0.50, jobs=1
+  τ32: S4->S1, tool=Pathchar, start=420, finish=430, path=S4 -> S3 -> S2 -> S1
+Bin-33: start=430, end=435, duration=5, utilization=0.25, jobs=1
+  τ33: S1->S3, tool=Iperf, start=430, finish=435, path=S1 -> S2 -> S3
+Bin-34: start=435, end=455, duration=20, utilization=1.00, jobs=1
+  τ34: S3->S4, tool=Pathchar, start=435, finish=455, path=S3 -> S4
+Bin-35: start=455, end=475, duration=20, utilization=1.00, jobs=1
+  τ35: S2->S1, tool=Iperf, start=455, finish=475, path=S2 -> S1
+Bin-36: start=475, end=480, duration=5, utilization=0.25, jobs=1
+  τ36: S1->S2, tool=H323Beacon, start=475, finish=480, path=S1 -> S2
+Bin-37: start=480, end=500, duration=20, utilization=1.00, jobs=1
+  τ37: S3->S5, tool=H323Beacon, start=480, finish=500, path=S3 -> S5
+Bin-38: start=500, end=510, duration=10, utilization=0.50, jobs=1
+  τ38: S4->S5, tool=Iperf, start=500, finish=510, path=S4 -> S3 -> S5
+Bin-39: start=510, end=515, duration=5, utilization=0.25, jobs=1
+  τ39: S2->S1, tool=Pathchar, start=510, finish=515, path=S2 -> S1
+Bin-40: start=515, end=520, duration=5, utilization=0.25, jobs=1
+  τ40: S5->S1, tool=Pathchar, start=515, finish=520, path=S5 -> S3 -> S2 -> S1
+Cycle time: 520
+Bins used: 40
+Placement stats: attempts=40, feasible=40, rejections=0, conflict_rejections=0
+
+Heuristic Bin Packing Schedule
+------------------------------
+Bin-1: start=0, end=20, duration=20, utilization=1.00, jobs=1
+  τ1: S1->S4, tool=Iperf, start=0, finish=20, path=S1 -> S2 -> S3 -> S4
+Bin-2: start=20, end=40, duration=20, utilization=1.00, jobs=2
+  τ10: S4->S5, tool=H323Beacon, start=20, finish=40, path=S4 -> S3 -> S5
+  τ16: S1->S3, tool=H323Beacon, start=20, finish=40, path=S1 -> S2 -> S3
+Bin-3: start=40, end=60, duration=20, utilization=1.00, jobs=1
+  τ11: S4->S3, tool=Iperf, start=40, finish=60, path=S4 -> S3
+Bin-4: start=60, end=80, duration=20, utilization=1.00, jobs=1
+  τ14: S3->S2, tool=Iperf, start=60, finish=80, path=S3 -> S2
+Bin-5: start=80, end=100, duration=20, utilization=1.00, jobs=1
+  τ20: S5->S3, tool=Iperf, start=80, finish=100, path=S5 -> S3
+Bin-6: start=100, end=120, duration=20, utilization=1.00, jobs=2
+  τ21: S4->S1, tool=Pathchar, start=100, finish=120, path=S4 -> S3 -> S2 -> S1
+  τ37: S3->S5, tool=H323Beacon, start=100, finish=120, path=S3 -> S5
+Bin-7: start=120, end=140, duration=20, utilization=1.00, jobs=1
+  τ25: S4->S2, tool=Iperf, start=120, finish=140, path=S4 -> S3 -> S2
+Bin-8: start=140, end=160, duration=20, utilization=1.00, jobs=2
+  τ26: S3->S5, tool=Pathchar, start=140, finish=160, path=S3 -> S5
+  τ31: S4->S3, tool=H323Beacon, start=140, finish=160, path=S4 -> S3
+Bin-9: start=160, end=180, duration=20, utilization=1.00, jobs=2
+  τ28: S4->S5, tool=Pathchar, start=160, finish=180, path=S4 -> S3 -> S5
+  τ6: S1->S3, tool=H323Beacon, start=160, finish=180, path=S1 -> S2 -> S3
+Bin-10: start=180, end=200, duration=20, utilization=1.00, jobs=2
+  τ34: S3->S4, tool=Pathchar, start=180, finish=200, path=S3 -> S4
+  τ4: S2->S5, tool=Pathchar, start=180, finish=200, path=S2 -> S3 -> S5
+Bin-11: start=200, end=220, duration=20, utilization=1.00, jobs=1
+  τ35: S2->S1, tool=Iperf, start=200, finish=220, path=S2 -> S1
+Bin-12: start=220, end=240, duration=20, utilization=1.00, jobs=1
+  τ5: S5->S3, tool=Iperf, start=220, finish=240, path=S5 -> S3
+Bin-13: start=240, end=260, duration=20, utilization=1.00, jobs=2
+  τ8: S1->S5, tool=H323Beacon, start=240, finish=260, path=S1 -> S2 -> S3 -> S5
+  τ17: S3->S4, tool=Pathchar, start=240, finish=250, path=S3 -> S4
+Bin-14: start=260, end=280, duration=20, utilization=1.00, jobs=1
+  τ9: S1->S5, tool=Pathchar, start=260, finish=280, path=S1 -> S2 -> S3 -> S5
+Bin-15: start=280, end=290, duration=10, utilization=0.50, jobs=1
+  τ13: S5->S1, tool=H323Beacon, start=280, finish=290, path=S5 -> S3 -> S2 -> S1
+Bin-16: start=290, end=300, duration=10, utilization=0.50, jobs=1
+  τ18: S5->S3, tool=Iperf, start=290, finish=300, path=S5 -> S3
+Bin-17: start=300, end=310, duration=10, utilization=0.50, jobs=2
+  τ29: S2->S1, tool=H323Beacon, start=300, finish=310, path=S2 -> S1
+  τ12: S2->S5, tool=Pathchar, start=300, finish=305, path=S2 -> S3 -> S5
+Bin-18: start=310, end=320, duration=10, utilization=0.50, jobs=1
+  τ32: S4->S1, tool=Pathchar, start=310, finish=320, path=S4 -> S3 -> S2 -> S1
+Bin-19: start=320, end=330, duration=10, utilization=0.50, jobs=1
+  τ38: S4->S5, tool=Iperf, start=320, finish=330, path=S4 -> S3 -> S5
+Bin-20: start=330, end=340, duration=10, utilization=0.50, jobs=1
+  τ7: S5->S3, tool=Iperf, start=330, finish=340, path=S5 -> S3
+Bin-21: start=340, end=345, duration=5, utilization=0.25, jobs=2
+  τ15: S4->S2, tool=Pathchar, start=340, finish=345, path=S4 -> S3 -> S2
+  τ27: S2->S1, tool=H323Beacon, start=340, finish=345, path=S2 -> S1
+Bin-22: start=345, end=350, duration=5, utilization=0.25, jobs=1
+  τ19: S1->S4, tool=H323Beacon, start=345, finish=350, path=S1 -> S2 -> S3 -> S4
+Bin-23: start=350, end=355, duration=5, utilization=0.25, jobs=1
+  τ2: S5->S1, tool=Pathchar, start=350, finish=355, path=S5 -> S3 -> S2 -> S1
+Bin-24: start=355, end=360, duration=5, utilization=0.25, jobs=2
+  τ22: S5->S4, tool=Pathchar, start=355, finish=360, path=S5 -> S3 -> S4
+  τ23: S3->S2, tool=H323Beacon, start=355, finish=360, path=S3 -> S2
+Bin-25: start=360, end=365, duration=5, utilization=0.25, jobs=1
+  τ24: S4->S5, tool=Iperf, start=360, finish=365, path=S4 -> S3 -> S5
+Bin-26: start=365, end=370, duration=5, utilization=0.25, jobs=1
+  τ3: S1->S4, tool=H323Beacon, start=365, finish=370, path=S1 -> S2 -> S3 -> S4
+Bin-27: start=370, end=375, duration=5, utilization=0.25, jobs=1
+  τ30: S3->S4, tool=Iperf, start=370, finish=375, path=S3 -> S4
+Bin-28: start=375, end=380, duration=5, utilization=0.25, jobs=1
+  τ33: S1->S3, tool=Iperf, start=375, finish=380, path=S1 -> S2 -> S3
+Bin-29: start=380, end=385, duration=5, utilization=0.25, jobs=1
+  τ36: S1->S2, tool=H323Beacon, start=380, finish=385, path=S1 -> S2
+Bin-30: start=385, end=390, duration=5, utilization=0.25, jobs=1
+  τ39: S2->S1, tool=Pathchar, start=385, finish=390, path=S2 -> S1
+Bin-31: start=390, end=395, duration=5, utilization=0.25, jobs=1
+  τ40: S5->S1, tool=Pathchar, start=390, finish=395, path=S5 -> S3 -> S2 -> S1
+Cycle time: 395
+Bins used: 31
+Placement stats: attempts=606, feasible=40, rejections=566, conflict_rejections=244
